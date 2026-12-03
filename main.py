@@ -23,7 +23,7 @@ for h in reversed(d['history']):
 E=[];c=''
 for w in G:
  x=(c+', ' if c else 'met ')+w
- if len(x)>100:E.append(c);c='met '+w
+ if len(x)>100 and c:E.append(c);c='met '+w
  else:c=x
 if c:E.append(c)
 open('/output/'+f.split('/')[-1][:-3]+'.out','w',encoding='utf-8').write(json.dumps({'reply':r,'remember':E},ensure_ascii=False)+'\n')
